@@ -1,9 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 
 const API = "http://localhost:3000/";
 
-interface IStudent {
+export interface IStudent {
+  id: number;
   name: string;
   email: string;
   mssv: string;
@@ -15,8 +17,12 @@ interface IStudent {
 export class Student {
   constructor( private http: HttpClient) {}
 
-  createStudent(student: IStudent) {
-    return this.http.post(`${API}students`, student);
+  createStudent(student: Omit<IStudent, 'id'>): Observable<IStudent> {
+    return this.http.post<IStudent>(`${API}students`, student);
+  }
+
+  fetchStudents(): Observable<IStudent[]> {
+    return this.http.get<IStudent[]>(`${API}students`);
   }
 
 }
