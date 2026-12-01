@@ -15,6 +15,7 @@
       <td>{{ student.mssv }}</td>
       <td>{{ student.email }}</td>
       <td>
+        <a [routerLink]="['/student-update', student.id]">Edit</a>
         <button (click)="deleteStudent(student.id)">Delete</button>
       </td>
     </tr>
