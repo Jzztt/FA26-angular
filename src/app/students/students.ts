@@ -9,13 +9,18 @@ import { CommonModule } from '@angular/common';
   styleUrl: './students.css',
 })
 export class Students {
-  constructor(private studentService: Student) {}
+  constructor(private studentService: Student) { }
   students = signal<IStudent[]>([]);
 
   loadStudents() {
     this.studentService.fetchStudents().subscribe((data) => {
       this.students.set(data)
       console.log('Students loaded:', data);
+    });
+  }
+  deleteStudent(id: number) {
+    this.studentService.deleteStudent(id).subscribe(() => {
+      this.loadStudents();
     });
   }
 

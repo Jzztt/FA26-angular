@@ -15,14 +15,20 @@ export interface IStudent {
   providedIn: 'root',
 })
 export class Student {
-  constructor( private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
+
+
+  fetchStudents(): Observable<IStudent[]> {
+    return this.http.get<IStudent[]>(API + "students");
+  }
 
   createStudent(student: Omit<IStudent, 'id'>): Observable<IStudent> {
     return this.http.post<IStudent>(`${API}students`, student);
   }
 
-  fetchStudents(): Observable<IStudent[]> {
-    return this.http.get<IStudent[]>(`${API}students`);
+
+  deleteStudent(id: number): Observable<IStudent> {
+    return this.http.delete<IStudent>(API + "students/" + id);
   }
 
 }
