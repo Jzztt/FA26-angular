@@ -5,6 +5,7 @@ import { Lifecycle } from './lifecycle/lifecycle';
 import { Students } from './students/students';
 import { StudentCreate } from './student-create/student-create';
 import { StudentUpdate } from './student-update/student-update';
+import { Register } from './register/register';
 
 export const routes: Routes = [
     {
@@ -30,5 +31,9 @@ export const routes: Routes = [
     {
         path:'student-update/:id',
         component: StudentUpdate,
+    },
+    {
+        path:'register',
+        component: Register,
     }
 ];
