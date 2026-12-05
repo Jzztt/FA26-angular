@@ -12,6 +12,11 @@
       "email": "hienlv12@fpt.edu.vn",
       "password": "$2a$10$EkwWiziML6x0V2cx4tb/EOfRP/YU7kO8imj6KxcaMAJ/yowLxeQqC",
       "id": 1
+    },
+    {
+      "email": "abc@gmail.com",
+      "password": "$2a$10$JFQiBQWlR9TP1dtk75tQk.2QoPfc5vRMqEgmXZumwLjxZP7dHYa16",
+      "id": 2
     }
   ]
 }

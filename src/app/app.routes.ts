@@ -6,6 +6,8 @@ import { Students } from './students/students';
 import { StudentCreate } from './student-create/student-create';
 import { StudentUpdate } from './student-update/student-update';
 import { Register } from './register/register';
+import { Login } from './login/login';
+import { authGuard } from './guard/auth-guard';
 
 export const routes: Routes = [
     {
@@ -23,6 +25,7 @@ export const routes: Routes = [
     {
         path: 'students',
         component: Students,
+        canMatch: [authGuard],
     },
     {
         path: 'student-create',
@@ -35,5 +38,9 @@ export const routes: Routes = [
     {
         path:'register',
         component: Register,
+    },
+    {
+        path: 'login',
+        component: Login,
     }
 ];
